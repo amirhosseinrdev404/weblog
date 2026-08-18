@@ -1,0 +1,65 @@
+{% load static %}
+<body>
+
+    <!-- ***** Preloader Start ***** -->
+    <div id="preloader">
+        <div class="jumper">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>  
+    <!-- ***** Preloader End ***** -->
+
+    <!-- Header -->
+    <header class="">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="navbar-brand" href="index.html"><h2>Stand Blog<em>.</em></h2></a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item {% if request.resolver_match.url_name == "main" %}active{% endif %}">
+                <a class="nav-link" href="{% url "home:main" %}">Home
+                  <span class="sr-only">(current)</span>
+                </a>
+              </li> 
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">About Us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == "list" %}active{% endif %}" href="{% url "blog:list" %}">Blog Entries</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="post-details.html">Post Details</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == "contact" %}active{% endif %}" href="{% url "account:contact" %}">Contact Us</a>
+              </li>
+              {% if request.user.is_authenticated %}
+              {% if request.user.profile.image %}
+                <img style="borheight: 30px; width: 30px; border-radius: 100%" src="{{ request.user.profile.image.url }}" alt="Profile">
+              {% else %}
+                <img style="height: 30px; width: 30px; border-radius: 100%" src="{% static "img/default.jpg" %}" alt="default">
+              {% endif %}
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">{{ request.user.username }}</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url "account:logout" %}">logout</a>
+              </li>
+              {% else %}
+              <li class="nav-item">
+                <a class="nav-link" href="{% url "account:login" %}">Login</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url "account:register" %}">Register</a>
+              </li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
