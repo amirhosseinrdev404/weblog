@@ -13,7 +13,7 @@ from django.http import JsonResponse
 def article_list(request):
     articles = Article.objects.all()
     paginator = Paginator(articles, 1)
-    page_number = request.GET.get('post')
+    page_number = request.GET.get('page')
     article_list = paginator.get_page(page_number)
     return render(request, 'blogs/article_list.html', {'articles': article_list})
 
