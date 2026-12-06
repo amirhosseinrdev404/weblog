@@ -40,9 +40,9 @@
               </li>
               {% if request.user.is_authenticated %}
               {% if request.user.profile.image %}
-                <img style="borheight: 30px; width: 30px; border-radius: 100%" src="{{ request.user.profile.image.url }}" alt="Profile">
+                <img style="height: 35px; width: 35px; border-radius: 100%" src="{{ request.user.profile.image.url }}" alt="Profile">
               {% else %}
-                <img style="height: 30px; width: 30px; border-radius: 100%" src="{% static "img/default.jpg" %}" alt="default">
+                <img style="height: 35px; width: 35px; border-radius: 100%" src="{% static "img/default.jpg" %}" alt="default">
               {% endif %}
               <li class="nav-item">
                 <a class="nav-link" href="contact.html">{{ request.user.username }}</a>
