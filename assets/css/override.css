@@ -1,0 +1,13 @@
+@font-face{
+    font-family: iranyekan;
+    font-size: normal;
+    font-weight: normal;
+    src: url(../fonts/iranyekan/eot/iranyekanwebbold\(fanum\).eot) format(eof);
+    src: url(../fonts/iranyekan/ttf/iranyekanwebbold\(fanum\).ttf) format(ttf);
+    src: url(../fonts/iranyekan/woff/iranyekanwebbold\(fanum\).woff) format(woff);
+    src: url(../fonts/iranyekan/woff2/iranyekanwebbold\(fanum\).woff2) format(woff2);
+}
+
+*{
+    font-family: iranyekan;
+}
