@@ -1,5 +1,5 @@
 # Welcome
-my first projects
+my first project with django
 ‌</br>
 It would be an honor to have your support.
 </br>
