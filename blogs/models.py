@@ -36,7 +36,7 @@ class Article(models.Model):
         return super().save()
 
     def get_absolute_url(self):
-        return reverse('bloga:detail', kwargs={'slug':self.slug})
+        return reverse('blogs:detail', kwargs={'slug':self.slug})
 
     def show_image(self):
         if self.image:

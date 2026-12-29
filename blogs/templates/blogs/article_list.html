@@ -57,7 +57,7 @@
                     </div>
                     <div class="down-content">
                       <span>{{ article.categories.first.title }}</span>
-                      <a href="{% url 'blogs:detail' article.slug %}"><h4>{{ article.title }}</h4></a>
+                      <a href="{{ article.get_absolute_url }}"><h4>{{ article.title }}</h4></a>
                       <ul class="post-info">
                         <li>
                           <a href="#">{{ article.author.username }}</a>
